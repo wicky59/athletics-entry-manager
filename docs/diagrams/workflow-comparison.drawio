@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="comparison" name="業務フロー比較">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="420" background="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bt" value="&lt;b&gt;Before&lt;/b&gt;　Googleフォーム・スプレッドシート" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1360" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="at" value="&lt;b&gt;After&lt;/b&gt;　Athletics Entry Manager（構想）" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="20" y="382" width="1360" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="フォーム&lt;br&gt;作成" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" value="大会情報・&lt;br&gt;出場条件登録" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#BFDBFE;strokeColor=#2563EB;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" value="設定作業の&lt;br&gt;効率化" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;fillColor=#DBEAFE;strokeColor=none;fontColor=#1D4ED8;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="35" y="175" width="180" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="回答・&lt;br&gt;情報集計" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="250" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="申請・&lt;br&gt;情報集計" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="250" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="人数制限・&lt;br&gt;資格の目視確認" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="480" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="人数制限・&lt;br&gt;資格の自動判定" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#BFDBFE;strokeColor=#2563EB;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="480" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="確認作業の&lt;br&gt;自動化" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;fillColor=#DBEAFE;strokeColor=none;fontColor=#1D4ED8;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="495" y="175" width="180" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="個別連絡・&lt;br&gt;手動修正" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="710" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="システム上で&lt;br&gt;確認・修正" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#BFDBFE;strokeColor=#2563EB;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="710" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="情報共有の&lt;br&gt;一元化" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;fillColor=#DBEAFE;strokeColor=none;fontColor=#1D4ED8;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="725" y="175" width="180" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="Excel転記・&lt;br&gt;整形" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="940" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Excel&lt;br&gt;自動生成" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#BFDBFE;strokeColor=#2563EB;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="940" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="転記作業の&lt;br&gt;自動化" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;fillColor=#DBEAFE;strokeColor=none;fontColor=#1D4ED8;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="955" y="175" width="180" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="主催者へ&lt;br&gt;提出" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="58" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="主催者へ&lt;br&gt;提出" style="html=1;whiteSpace=wrap;fontFamily=Meiryo;fontColor=#1E293B;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="290" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ae0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a0" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b0" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a4" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b0" target="c0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c0" target="a0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b2" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c2" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b3" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c3" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b4" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c4" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
