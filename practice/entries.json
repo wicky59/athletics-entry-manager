@@ -14,25 +14,29 @@
       "name": "田中 太郎",
       "record": 1145,
       "recordDate": "2026-06-15",
-      "qualification": null
+      "qualification": null,
+      "reviewStatus": "checked"
     },
     {
       "name": "佐藤 次郎",
       "record": 1160,
       "recordDate": "2026-06-15",
-      "qualification": "pending"
+      "qualification": "approved",
+      "reviewStatus": "checked"
     },
     {
       "name": "鈴木 三郎",
       "record": 1148,
-      "recordDate": null,
-      "qualification": null
+      "recordDate": "2026-06-15",
+      "qualification": "approved",
+      "reviewStatus": "checked"
     },
     {
       "name": "山田 四郎",
       "record": null,
       "recordDate": "2026-07-10",
-      "qualification": null
+      "qualification": null,
+      "reviewStatus": "unchecked"
     }
   ]
 }
