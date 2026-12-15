@@ -1,15 +1,16 @@
 {
     "version": "0.2.0",
     "configurations": [
-        {
-            "name": "Run TypeScript",
-            "type": "node",
-            "request": "launch",
-            "program": "${fileDirname}/${fileBasenameNoExtension}.js",
-            "preLaunchTask": "Compile TypeScript",
-            "console": "internalConsole",
-            "internalConsoleOptions": "openOnSessionStart",
-            "sourceMaps": true
-        }
+      {
+      "name": "Run Current TypeScript File",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--import", "tsx"],
+      "args": ["${file}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
     ]
 }

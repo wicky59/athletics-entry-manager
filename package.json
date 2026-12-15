@@ -22,6 +22,8 @@
   },
   "homepage": "https://github.com/wicky59/athletics-entry-manager#readme",
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }
