@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": "A101",
+    "name": "Tanaka",
+    "gender": "Man",
+    "educationLevel": "Undergraduate",
+    "grade": 4,
+    "yearsEnrolled": 4,
+    "enrollmentStatus": "Active"
+  },
+  {
+    "id": "A102",
+    "name": "Suzuki",
+    "gender": "Woman",
+    "educationLevel": "Undergraduate",
+    "grade": 2,
+    "yearsEnrolled": 2,
+    "enrollmentStatus": "Active"
+  },
+  {
+    "id": "A103",
+    "name": "Sato",
+    "gender": "Man",
+    "educationLevel": "Master",
+    "grade": 1,
+    "yearsEnrolled": 5,
+    "enrollmentStatus": "Active"
+  }
+]

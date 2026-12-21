@@ -53,9 +53,9 @@ export function checkRecordDate(
 //人数制限の判定
 export function checkEntryLimit(
     entryCount: number,
-    maxEntries: number
+    entryLimit: number
 ): ValidationStatus {
-    if (entryCount > maxEntries) {
+    if (entryCount > entryLimit) {
         return "fail";
     }
     return "pass";
