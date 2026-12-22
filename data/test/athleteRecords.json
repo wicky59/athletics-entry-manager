@@ -1,0 +1,27 @@
+
+[
+  {
+    "id": "R001",
+    "athleteId": "A101",
+    "event": "100m",
+    "value": 1145,
+    "date": "2026-06-15",
+    "competitionName": "テスト記録会"
+  },
+  {
+    "id": "R002",
+    "athleteId": "A101",
+    "event": "200m",
+    "value": 2318,
+    "date": "2026-07-02",
+    "competitionName": "テスト陸上競技大会"
+  },
+  {
+    "id": "R003",
+    "athleteId": "A102",
+    "event": "100m",
+    "value": 1285,
+    "date": "2026-06-20",
+    "competitionName": "テスト記録会"
+  }
+]
