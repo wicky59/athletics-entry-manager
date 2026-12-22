@@ -3,7 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Entry } from "../../../../src/entries";
+
+import type { Entry } from "../../../src/entries";
 
 type Decision = Entry["exceptionDecision"];
 
@@ -18,9 +19,7 @@ export default function ExceptionDecisionSelect({
 }: Props) {
   const router = useRouter();
 
-  const [value, setValue] = useState<Decision>(
-    exceptionDecision
-  );
+  const [value, setValue] = useState<Decision>(exceptionDecision);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -30,7 +29,7 @@ export default function ExceptionDecisionSelect({
 
   async function handleChange(nextValue: string) {
     const nextDecision: Decision =
-      nextValue === "" ? null : nextValue as Decision;
+      nextValue === "" ? null : (nextValue as Decision);
 
     const previousValue = value;
 
@@ -39,19 +38,16 @@ export default function ExceptionDecisionSelect({
     setError("");
 
     try {
-      const response = await fetch(
-        "/api/entries/exception",
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            entryId,
-            exceptionDecision: nextDecision,
-          }),
-        }
-      );
+      const response = await fetch("/api/entries/exception", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          entryId,
+          exceptionDecision: nextDecision,
+        }),
+      });
 
       if (!response.ok) {
         const responseText = await response.text();
@@ -62,6 +58,7 @@ export default function ExceptionDecisionSelect({
             const result = JSON.parse(responseText) as {
               error?: string;
             };
+
             message = result.error ?? message;
           } catch {
             // JSON以外のエラー応答
@@ -72,7 +69,6 @@ export default function ExceptionDecisionSelect({
       }
 
       router.refresh();
-
     } catch (err) {
       setValue(previousValue);
       setError(
@@ -90,7 +86,7 @@ export default function ExceptionDecisionSelect({
       <select
         value={value ?? ""}
         disabled={saving}
-        onChange={e => handleChange(e.target.value)}
+        onChange={(e) => handleChange(e.target.value)}
         aria-label="特例審査"
         className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-800 disabled:opacity-50"
       >

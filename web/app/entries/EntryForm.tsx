@@ -1,12 +1,13 @@
 
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import type { Athlete } from "../../../src/athletes";
 import type { Competition } from "../../../src/competitions";
 import type { AthleteRecord } from "../../../src/athleteRecords";
+import { formatPerformance } from "../../../src/recordFormat";
 
 type Props = {
   athletes: Athlete[];
@@ -29,24 +30,27 @@ export default function EntryForm({
   const [saving, setSaving] = useState(false);
 
   const competition = competitions.find(
-    item => item.id === competitionId
+    (item) => item.id === competitionId
   );
 
   const athlete = athletes.find(
-    item => item.id === athleteId
+    (item) => item.id === athleteId
   );
 
-  const availableEvents = competition?.events.filter(
-    item => item.gender === athlete?.gender
-  ) ?? [];
+  const availableEvents =
+    competition?.events.filter(
+      (item) => item.gender === athlete?.gender
+    ) ?? [];
 
   const availableRecords = records.filter(
-    item =>
+    (item) =>
       item.athleteId === athleteId &&
       item.event === event
   );
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    e: React.FormEvent<HTMLFormElement>
+  ) {
     e.preventDefault();
     setSaving(true);
     setMessage("");
@@ -68,7 +72,9 @@ export default function EntryForm({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "登録に失敗しました。");
+        throw new Error(
+          result.error || "登録に失敗しました。"
+        );
       }
 
       setMessage("エントリーを登録しました。");
@@ -77,7 +83,9 @@ export default function EntryForm({
       router.refresh();
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "登録に失敗しました。"
+        error instanceof Error
+          ? error.message
+          : "登録に失敗しました。"
       );
     } finally {
       setSaving(false);
@@ -93,21 +101,24 @@ export default function EntryForm({
         新規エントリー
       </h2>
 
-      <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+      <form
+        onSubmit={handleSubmit}
+        className="grid gap-4 sm:grid-cols-2"
+      >
         <label className="block text-sm">
           <span className="mb-2 block font-semibold">大会</span>
           <select
             className={inputClass}
             value={competitionId}
             required
-            onChange={e => {
+            onChange={(e) => {
               setCompetitionId(e.target.value);
               setEvent("");
               setRecordId("");
             }}
           >
             <option value="">大会を選択</option>
-            {competitions.map(item => (
+            {competitions.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
               </option>
@@ -121,14 +132,14 @@ export default function EntryForm({
             className={inputClass}
             value={athleteId}
             required
-            onChange={e => {
+            onChange={(e) => {
               setAthleteId(e.target.value);
               setEvent("");
               setRecordId("");
             }}
           >
             <option value="">選手を選択</option>
-            {athletes.map(item => (
+            {athletes.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name} ({item.id})
               </option>
@@ -143,13 +154,13 @@ export default function EntryForm({
             value={event}
             disabled={!competition || !athlete}
             required
-            onChange={e => {
+            onChange={(e) => {
               setEvent(e.target.value);
               setRecordId("");
             }}
           >
             <option value="">種目を選択</option>
-            {availableEvents.map(item => (
+            {availableEvents.map((item) => (
               <option key={item.event} value={item.event}>
                 {item.event}
               </option>
@@ -165,12 +176,14 @@ export default function EntryForm({
             className={inputClass}
             value={recordId}
             disabled={!event}
-            onChange={e => setRecordId(e.target.value)}
+            onChange={(e) => setRecordId(e.target.value)}
           >
             <option value="">記録を指定しない</option>
-            {availableRecords.map(item => (
+            {availableRecords.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.id} / {item.date}
+                {item.id} /{" "}
+                {formatPerformance(item.value, item.event)} /{" "}
+                {item.date} / {item.competitionName}
               </option>
             ))}
           </select>

@@ -1,25 +1,28 @@
-
 import {
   trackEvents,
   combinedEvents,
   type EventCode,
-} from "./competitions";
+} from "./eventCodes";
 
 export function formatPerformance(
   value: number,
   event: EventCode
 ): string {
   // 混成競技：得点をそのまま表示
-  if (combinedEvents.includes(
-    event as (typeof combinedEvents)[number]
-  )) {
+  if (
+    combinedEvents.includes(
+      event as (typeof combinedEvents)[number]
+    )
+  ) {
     return String(value);
   }
 
   // フィールド種目：cm → m
-  if (!trackEvents.includes(
-    event as (typeof trackEvents)[number]
-  )) {
+  if (
+    !trackEvents.includes(
+      event as (typeof trackEvents)[number]
+    )
+  ) {
     return (value / 100).toFixed(2);
   }
 
@@ -37,8 +40,7 @@ export function formatPerformance(
       ? String(seconds).padStart(2, "0")
       : String(seconds);
 
-  const fractionText =
-    String(fraction).padStart(2, "0");
+  const fractionText = String(fraction).padStart(2, "0");
 
   return minutes > 0
     ? `${minutes}:${secondText}.${fractionText}`

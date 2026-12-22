@@ -64,7 +64,7 @@ export async function PATCH(request: Request) {
     const entries = parsed as Entry[];
 
     const entry = entries.find(
-      item => item.id === entryId
+      (item) => item.id === entryId
     );
 
     if (!entry) {
@@ -86,9 +86,8 @@ export async function PATCH(request: Request) {
     return NextResponse.json({
       success: true,
       entryId,
-      exceptionDecision: entry.exceptionDecision
+      exceptionDecision: entry.exceptionDecision,
     });
-
   } catch (error) {
     console.error(error);
 

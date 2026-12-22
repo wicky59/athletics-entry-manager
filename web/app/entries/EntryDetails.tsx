@@ -1,9 +1,5 @@
 
-"use client";
-
-
 type ValidationStatus = "pass" | "review" | "fail";
-
 
 type Evaluation = {
   standardStatus: ValidationStatus;
@@ -35,7 +31,11 @@ const statusLabels: Record<ValidationStatus, string> = {
   fail: "不合格",
 };
 
-function StatusBadge({ status }: { status: ValidationStatus }) {
+function StatusBadge({
+  status,
+}: {
+  status: ValidationStatus;
+}) {
   const colors = {
     pass: "bg-green-100 text-green-800",
     review: "bg-amber-100 text-amber-800",
@@ -50,7 +50,6 @@ function StatusBadge({ status }: { status: ValidationStatus }) {
     </span>
   );
 }
-
 
 export default function EntryDetails({ evaluation }: Props) {
   return (

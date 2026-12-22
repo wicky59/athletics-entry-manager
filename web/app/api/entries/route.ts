@@ -1,9 +1,6 @@
 
 import { NextResponse } from "next/server";
-import {
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 
@@ -12,10 +9,18 @@ import type { Athlete } from "../../../../src/athletes";
 import type { Competition } from "../../../../src/competitions";
 import type { AthleteRecord } from "../../../../src/athleteRecords";
 
-
 function readJson<T>(name: string): T[] {
-  const path = join(process.cwd(), "..", "data", "test", name);
-  const data: unknown = JSON.parse(readFileSync(path, "utf-8"));
+  const path = join(
+    process.cwd(),
+    "..",
+    "data",
+    "test",
+    name
+  );
+
+  const data: unknown = JSON.parse(
+    readFileSync(path, "utf-8")
+  );
 
   if (!Array.isArray(data)) {
     throw new Error(`${name} の形式が不正です。`);
@@ -57,12 +62,20 @@ export async function POST(request: Request) {
     }
 
     const athletes = readJson<Athlete>("athletes.json");
-    const competitions = readJson<Competition>("competitions.json");
-    const records = readJson<AthleteRecord>("athleteRecords.json");
+    const competitions = readJson<Competition>(
+      "competitions.json"
+    );
+    const records = readJson<AthleteRecord>(
+      "athleteRecords.json"
+    );
     const entries = readJson<Entry>("entries.json");
 
-    const athlete = athletes.find(a => a.id === athleteId);
-    const competition = competitions.find(c => c.id === competitionId);
+    const athlete = athletes.find(
+      (a) => a.id === athleteId
+    );
+    const competition = competitions.find(
+      (c) => c.id === competitionId
+    );
 
     if (!athlete || !competition) {
       return NextResponse.json(
@@ -72,7 +85,9 @@ export async function POST(request: Request) {
     }
 
     const validEvent = competition.events.some(
-      item => item.event === event && item.gender === athlete.gender
+      (item) =>
+        item.event === event &&
+        item.gender === athlete.gender
     );
 
     if (!validEvent) {
@@ -83,7 +98,9 @@ export async function POST(request: Request) {
     }
 
     if (recordId !== null) {
-      const record = records.find(r => r.id === recordId);
+      const record = records.find(
+        (r) => r.id === recordId
+      );
 
       if (
         !record ||
@@ -98,7 +115,7 @@ export async function POST(request: Request) {
     }
 
     const duplicate = entries.some(
-      entry =>
+      (entry) =>
         entry.athleteId === athleteId &&
         entry.competitionId === competitionId &&
         entry.event === event
@@ -146,7 +163,6 @@ export async function POST(request: Request) {
   }
 }
 
-
 export async function DELETE(request: Request) {
   try {
     const body: unknown = await request.json();
@@ -190,7 +206,7 @@ export async function DELETE(request: Request) {
     const entries = parsed as Entry[];
 
     const index = entries.findIndex(
-      entry => entry.id === entryId
+      (entry) => entry.id === entryId
     );
 
     if (index === -1) {
@@ -211,9 +227,8 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({
       success: true,
-      deletedEntryId: entryId
+      deletedEntryId: entryId,
     });
-
   } catch (error) {
     console.error(error);
 

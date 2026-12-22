@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type ReviewStatus = "checked" | "unchecked";
 
@@ -16,6 +16,7 @@ export default function ReviewStatusSelect({
   reviewStatus,
 }: Props) {
   const router = useRouter();
+
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [currentStatus, setCurrentStatus] = useState(reviewStatus);
@@ -39,14 +40,18 @@ export default function ReviewStatusSelect({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "更新に失敗しました。");
+        throw new Error(
+          result.error || "更新に失敗しました。"
+        );
       }
 
       setCurrentStatus(newStatus);
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "更新に失敗しました。"
+        err instanceof Error
+          ? err.message
+          : "更新に失敗しました。"
       );
     } finally {
       setSaving(false);

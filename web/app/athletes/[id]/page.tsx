@@ -3,15 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AthleteRecord } from "../../../../src/athleteRecords";
 
+import type { AthleteRecord } from "../../../../src/athleteRecords";
 import type { Athlete } from "../../../../src/athletes";
+
 import {
   genderLabels,
   educationLabels,
   enrollmentLabels,
 } from "../../../lib/labels";
-
 import { formatRecord } from "../../../lib/formatRecord";
 
 function getAthletes(): Athlete[] {
@@ -61,24 +61,22 @@ export default async function AthleteDetailPage({
   if (!athlete) {
     notFound();
   }
-  
 
-const recordsPath = join(
+  const recordsPath = join(
     process.cwd(),
     "..",
     "data",
     "test",
     "athleteRecords.json"
-);
+  );
 
-const allRecords = JSON.parse(
+  const allRecords = JSON.parse(
     readFileSync(recordsPath, "utf-8")
-) as AthleteRecord[];
+  ) as AthleteRecord[];
 
-const records = allRecords.filter(
-    record => record.athleteId === athlete.id
-);
-
+  const records = allRecords.filter(
+    (record) => record.athleteId === athlete.id
+  );
 
   const status = athlete.enrollmentStatus;
 
@@ -86,8 +84,8 @@ const records = allRecords.filter(
     status === "Active"
       ? "bg-green-100 text-green-800"
       : status === "Leave"
-      ? "bg-amber-100 text-amber-800"
-      : "bg-slate-200 text-slate-700";
+        ? "bg-amber-100 text-amber-800"
+        : "bg-slate-200 text-slate-700";
 
   return (
     <main className="min-h-screen bg-slate-50 px-8 py-6 text-slate-700">
@@ -181,51 +179,56 @@ const records = allRecords.filter(
       </div>
 
       {/* 資格記録 */}
-     
-<section className="mb-6 rounded-lg border border-slate-300 bg-white p-5">
-    <h2 className="text-xl font-bold text-[#172b4d]">
-        資格記録
-    </h2>
+      <section className="mb-6 rounded-lg border border-slate-300 bg-white p-5">
+        <h2 className="text-xl font-bold text-[#172b4d]">
+          資格記録
+        </h2>
 
-    <p className="mt-2 text-sm text-slate-500">
-        記録の有効期間は大会ごとに判定
-    </p>
+        <p className="mt-2 text-sm text-slate-500">
+          記録の有効期間は大会ごとに判定
+        </p>
 
-    {records.length === 0 ? (
-        <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+        {records.length === 0 ? (
+          <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
             登録されている資格記録はありません。
-        </div>
-    ) : (
-        <div className="mt-5 overflow-x-auto">
+          </div>
+        ) : (
+          <div className="mt-5 overflow-x-auto">
             <table className="w-full text-left text-sm">
-                <thead className="bg-slate-200">
-                    <tr>
-                        <th className="p-3">種目</th>
-                        <th className="p-3">記録</th>
-                        <th className="p-3">記録日</th>
-                        <th className="p-3">大会名</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {records.map(record => (
-                        <tr
-                            key={record.id}
-                            className="border-b border-slate-200"
-                        >
-                            <td className="p-3">{record.event}</td>
-                            <td className="p-3">{formatRecord(record)}</td>
-                            <td className="p-3">{record.date}</td>
-                            <td className="p-3">
-                                {record.competitionName}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    )}
-</section>
+              <thead className="bg-slate-200">
+                <tr>
+                  <th className="p-3">種目</th>
+                  <th className="p-3">記録</th>
+                  <th className="p-3">記録日</th>
+                  <th className="p-3">大会名</th>
+                </tr>
+              </thead>
 
+              <tbody>
+                {records.map((record) => (
+                  <tr
+                    key={record.id}
+                    className="border-b border-slate-200"
+                  >
+                    <td className="p-3">
+                      {record.event}
+                    </td>
+                    <td className="p-3">
+                      {formatRecord(record)}
+                    </td>
+                    <td className="p-3">
+                      {record.date}
+                    </td>
+                    <td className="p-3">
+                      {record.competitionName}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
 
       {/* エントリー履歴 */}
       <section className="rounded-lg border border-slate-300 bg-white p-5">

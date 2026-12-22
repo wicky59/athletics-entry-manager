@@ -68,21 +68,28 @@ async function EntriesContent() {
   initializeEntries(getDataPath("entries.json"));
 
   const evaluations = Object.fromEntries(
-    entries.map(entry => [
+    entries.map((entry) => [
       entry.id,
       evaluateEntry(entry.id),
     ])
   );
 
   const athleteNames = Object.fromEntries(
-    athletes.map(athlete => [
+    athletes.map((athlete) => [
       athlete.id,
       athlete.name,
     ])
   );
 
+  const athleteGenders = Object.fromEntries(
+    athletes.map((athlete) => [
+      athlete.id,
+      athlete.gender,
+    ])
+  );
+
   const competitionNames = Object.fromEntries(
-    competitions.map(competition => [
+    competitions.map((competition) => [
       competition.id,
       competition.name,
     ])
@@ -108,6 +115,7 @@ async function EntriesContent() {
         <EntriesTable
           entries={entries}
           athleteNames={athleteNames}
+          athleteGenders={athleteGenders}
           competitionNames={competitionNames}
           evaluations={evaluations}
         />

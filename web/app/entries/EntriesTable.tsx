@@ -2,15 +2,14 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import type { Entry } from "../../../src/entries";
 import type { ValidationStatus } from "../../../src/eligibility";
 
 import EntryDetails from "./EntryDetails";
 import ReviewStatusSelect from "./ReviewStatusSelect";
-import { useRouter } from "next/navigation";
-
-import ExceptionDecisionSelect from "../api/entries/ExceptionDecisionSelect";
+import ExceptionDecisionSelect from "./ExceptionDecisionSelect";
 
 type Evaluation = {
   standardStatus: ValidationStatus;
@@ -35,14 +34,9 @@ type Evaluation = {
 type Props = {
   entries: Entry[];
   athleteNames: Record<string, string>;
+  athleteGenders: Record<string, "Man" | "Woman">;
   competitionNames: Record<string, string>;
   evaluations: Record<string, Evaluation>;
-};
-
-const exceptionLabels = {
-  pending: "審査待ち",
-  approved: "承認",
-  rejected: "却下",
 };
 
 const statusLabels: Record<ValidationStatus, string> = {
@@ -54,82 +48,78 @@ const statusLabels: Record<ValidationStatus, string> = {
 export default function EntriesTable({
   entries,
   athleteNames,
+  athleteGenders,
   competitionNames,
   evaluations,
 }: Props) {
   const [openEntryId, setOpenEntryId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState("");
 
+  const router = useRouter();
 
-const router = useRouter();
-
-const [deletingId, setDeletingId] = useState<string | null>(null);
-const [deleteError, setDeleteError] = useState("");
-
-async function handleDelete(entryId: string) {
-  const confirmed = window.confirm(
-    "このエントリーを削除しますか？\nこの操作は取り消せません。"
-  );
-
-  if (!confirmed) {
-    return;
-  }
-
-  setDeletingId(entryId);
-  setDeleteError("");
-
-  try {
-    const response = await fetch("/api/entries", {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ entryId })
-    });
-
-    if (!response.ok) {
-    const responseText = await response.text();
-
-    let errorMessage = `削除に失敗しました（HTTP ${response.status}）`;
-
-    if (responseText) {
-        try {
-        const result = JSON.parse(responseText) as {
-            error?: string;
-        };
-
-        errorMessage = result.error ?? errorMessage;
-        } catch {
-        console.error(
-            "APIからJSON以外の応答が返されました:",
-            responseText.slice(0, 500)
-        );
-        }
-    }
-
-    throw new Error(errorMessage);
-    }
-
-
-    // 開いていた詳細を閉じる
-    setOpenEntryId(null);
-
-    // サーバー側の一覧・判定結果を再取得
-    router.refresh();
-
-  } catch (error) {
-    setDeleteError(
-      error instanceof Error
-        ? error.message
-        : "削除に失敗しました。"
+  async function handleDelete(entryId: string) {
+    const confirmed = window.confirm(
+      "このエントリーを削除しますか？\nこの操作は取り消せません。"
     );
-  } finally {
-    setDeletingId(null);
-  }
-}
 
+    if (!confirmed) {
+      return;
+    }
+
+    setDeletingId(entryId);
+    setDeleteError("");
+
+    try {
+      const response = await fetch("/api/entries", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ entryId }),
+      });
+
+      if (!response.ok) {
+        const responseText = await response.text();
+
+        let errorMessage = `削除に失敗しました（HTTP ${response.status}）`;
+
+        if (responseText) {
+          try {
+            const result = JSON.parse(responseText) as {
+              error?: string;
+            };
+
+            errorMessage = result.error ?? errorMessage;
+          } catch {
+            console.error(
+              "APIからJSON以外の応答が返されました:",
+              responseText.slice(0, 500)
+            );
+          }
+        }
+
+        throw new Error(errorMessage);
+      }
+
+      // 開いていた詳細を閉じる
+      setOpenEntryId(null);
+
+      // サーバー側の一覧・判定結果を再取得
+      router.refresh();
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error
+          ? error.message
+          : "削除に失敗しました。"
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   function toggleDetails(entryId: string) {
-    setOpenEntryId(current =>
+    setOpenEntryId((current) =>
       current === entryId ? null : entryId
     );
   }
@@ -142,9 +132,9 @@ async function handleDelete(entryId: string) {
 
       {deleteError && (
         <p role="alert" className="mb-4 text-sm text-red-600">
-            {deleteError}
+          {deleteError}
         </p>
-        )}
+      )}
 
       {entries.length === 0 ? (
         <div className="rounded-md border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-slate-500">
@@ -169,7 +159,7 @@ async function handleDelete(entryId: string) {
             </thead>
 
             <tbody>
-              {entries.map(entry => {
+              {entries.map((entry) => {
                 const evaluation = evaluations[entry.id];
                 const isOpen = openEntryId === entry.id;
 
@@ -185,16 +175,21 @@ async function handleDelete(entryId: string) {
                       </td>
 
                       <td className="p-3">
-                        {competitionNames[entry.competitionId]
-                          ?? entry.competitionId}
+                        {competitionNames[entry.competitionId] ??
+                          entry.competitionId}
                       </td>
 
                       <td className="p-3">
-                        {athleteNames[entry.athleteId]
-                          ?? entry.athleteId}
+                        {athleteNames[entry.athleteId] ??
+                          entry.athleteId}
                       </td>
 
                       <td className="p-3">
+                        {athleteGenders[entry.athleteId] === "Man"
+                          ? "男子"
+                          : athleteGenders[entry.athleteId] === "Woman"
+                            ? "女子"
+                            : ""}
                         {entry.event}
                       </td>
 
@@ -222,8 +217,8 @@ async function handleDelete(entryId: string) {
                         {!evaluation
                           ? "判定不可"
                           : evaluation.canSubmit
-                          ? "提出可能"
-                          : "提出不可"}
+                            ? "提出可能"
+                            : "提出不可"}
                       </td>
 
                       <td className="p-3">
@@ -237,16 +232,16 @@ async function handleDelete(entryId: string) {
                         </button>
                       </td>
 
-                    <td className="p-3">
+                      <td className="p-3">
                         <button
-                        type="button"
-                        onClick={() => handleDelete(entry.id)}
-                        disabled={deletingId !== null}
-                        className="rounded-md border border-red-300 px-3 py-1.5 text-red-600 hover:bg-red-50 disabled:opacity-50"
-                    >
-                        {deletingId === entry.id ? "削除中..." : "削除"}
-                    </button>
-                    </td>
+                          type="button"
+                          onClick={() => handleDelete(entry.id)}
+                          disabled={deletingId !== null}
+                          className="rounded-md border border-red-300 px-3 py-1.5 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                        >
+                          {deletingId === entry.id ? "削除中..." : "削除"}
+                        </button>
+                      </td>
                     </tr>
 
                     {isOpen && (

@@ -9,7 +9,7 @@ import {
     canSubmit,
     getStandardReason,
     getDateReason
-} from "./eligibility";
+} from "../eligibility.js";
 
 
 const text = readFileSync(
