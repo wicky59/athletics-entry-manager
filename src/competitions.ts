@@ -109,7 +109,7 @@ export const competitions: Competition[] = [
                 event: "100m",
                 gender: "Man",
                 entryLimit: 8,
-                standard: 10.5,
+                standard: 1050,
                 validFrom: "2023-09-01",
                 validTo: "2023-09-03"
             }
