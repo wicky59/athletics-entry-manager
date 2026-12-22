@@ -1,8 +1,8 @@
-import type { Entry } from "./entries";
-import { addEntry, findEntryById,evaluateEntry } from "./entries";
-import { initializeAthletes } from "./athletes";
-import { initializeCompetitions } from "./competitions";
-import { addAthleteRecord } from "./athleteRecords";
+import type { Entry } from "../entries";
+import { addEntry, findEntryById,evaluateEntry } from "../entries";
+import { initializeAthletes } from "../athletes";
+import { initializeCompetitions } from "../competitions";
+import { addAthleteRecord } from "../athleteRecords";
 
 // プロジェクトのルートディレクトリから実行する想定。
 // JSONを読み込むだけでなく、検索関数が参照する管理配列に反映する。

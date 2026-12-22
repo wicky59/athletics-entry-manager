@@ -1,5 +1,5 @@
 
-import { loadAthletes } from "./athletes";
+import { loadAthletes } from "../athletes";
 import {
     mkdtempSync,
     writeFileSync,

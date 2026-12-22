@@ -189,7 +189,8 @@ export function evaluateEntry(
          : getStandardReason(
             standardStatus,
             recordValue,
-            competitionEvent.standard
+            competitionEvent.standard,
+            entry.event
         );
 
     const dateReason = getDateReason(

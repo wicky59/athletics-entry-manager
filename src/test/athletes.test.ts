@@ -1,5 +1,5 @@
 
-import { isAthlete } from "./athletes";
+import { isAthlete } from "../athletes";
 
 // 正常な選手データ
 const validAthlete = {

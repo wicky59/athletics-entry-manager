@@ -145,3 +145,81 @@ export async function POST(request: Request) {
     );
   }
 }
+
+
+export async function DELETE(request: Request) {
+  try {
+    const body: unknown = await request.json();
+
+    if (
+      typeof body !== "object" ||
+      body === null ||
+      Array.isArray(body)
+    ) {
+      return NextResponse.json(
+        { error: "リクエストの形式が不正です。" },
+        { status: 400 }
+      );
+    }
+
+    const { entryId } = body as Record<string, unknown>;
+
+    if (typeof entryId !== "string" || !entryId) {
+      return NextResponse.json(
+        { error: "エントリーIDが不正です。" },
+        { status: 400 }
+      );
+    }
+
+    const filePath = join(
+      process.cwd(),
+      "..",
+      "data",
+      "test",
+      "entries.json"
+    );
+
+    const parsed: unknown = JSON.parse(
+      readFileSync(filePath, "utf-8")
+    );
+
+    if (!Array.isArray(parsed)) {
+      throw new Error("エントリーデータの形式が不正です。");
+    }
+
+    const entries = parsed as Entry[];
+
+    const index = entries.findIndex(
+      entry => entry.id === entryId
+    );
+
+    if (index === -1) {
+      return NextResponse.json(
+        { error: "指定されたエントリーが見つかりません。" },
+        { status: 404 }
+      );
+    }
+
+    // 指定された1件だけを削除
+    entries.splice(index, 1);
+
+    writeFileSync(
+      filePath,
+      JSON.stringify(entries, null, 2),
+      "utf-8"
+    );
+
+    return NextResponse.json({
+      success: true,
+      deletedEntryId: entryId
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    return NextResponse.json(
+      { error: "エントリーの削除に失敗しました。" },
+      { status: 500 }
+    );
+  }
+}

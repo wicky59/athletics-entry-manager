@@ -2,7 +2,7 @@
 import {
     isCompetition,
     isCompetitionEvent
-} from "./competitions";
+} from "../competitions";
 
 // 正常な種目データ
 const validEvent = {

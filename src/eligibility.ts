@@ -1,3 +1,6 @@
+import type { EventCode } from "./competitions";
+import { formatPerformance } from "./recordFormat";
+
 //判定状況
 export type ValidationStatus = "pass" | "review" | "fail";
 //管理者の確認状況
@@ -83,24 +86,33 @@ export function canSubmit(
 }
 
 //標準記録の理由生成
+
 export function getStandardReason(
-    status: ValidationStatus,
-    record: number | null,
-    standard: number
+  status: ValidationStatus,
+  record: number | null,
+  standard: number,
+  event?: EventCode
 ): string {
-    if (record === null) {
-        return "資格記録が未選択";
-    }
+  if (record === null) {
+    return "資格記録が未選択";
+  }
 
-    const recordText = (record / 100).toFixed(2);
-    const standardText = (standard / 100).toFixed(2);
+  // eventが未指定の場合は従来の秒表記に対応
+  const recordText = event
+    ? formatPerformance(record, event)
+    : (record / 100).toFixed(2);
 
-    if (status === "pass") {
-        return `標準記録達成（${recordText}秒 / ${standardText}秒）`;
-    }
+  const standardText = event
+    ? formatPerformance(standard, event)
+    : (standard / 100).toFixed(2);
 
-    return `標準記録未達（${recordText}秒 / ${standardText}秒）`;
+  if (status === "pass") {
+    return `標準記録達成（${recordText} / ${standardText}）`;
+  }
+
+  return `標準記録未達（${recordText} / ${standardText}）`;
 }
+
 
 //有効期間の理由生成
 export function getDateReason(

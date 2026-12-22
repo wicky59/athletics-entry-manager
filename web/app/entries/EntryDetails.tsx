@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 
 type ValidationStatus = "pass" | "review" | "fail";
 
@@ -52,82 +51,56 @@ function StatusBadge({ status }: { status: ValidationStatus }) {
   );
 }
 
+
 export default function EntryDetails({ evaluation }: Props) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <div>
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100"
-      >
-        {open ? "閉じる" : "詳細"}
-      </button>
+    <div className="rounded-lg border border-slate-300 bg-white p-5">
+      <h3 className="mb-4 text-lg font-bold text-[#172b4d]">
+        出場資格判定の詳細
+      </h3>
 
-      {open && (
-        <div className="mt-3 min-w-80 rounded-lg border border-slate-300 bg-slate-50 p-4 shadow-sm">
-          <h3 className="mb-3 font-bold text-slate-800">
-            出場資格判定の詳細
-          </h3>
-
-          <dl className="space-y-4 text-sm">
-            <div>
-              <dt className="mb-1 font-semibold">
-                参加標準記録
-              </dt>
-              <dd>
-                <StatusBadge status={evaluation.standardStatus} />
-                <p className="mt-1 text-slate-600">
-                  {evaluation.qualification.standard.reason}
-                </p>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="mb-1 font-semibold">
-                記録有効期間
-              </dt>
-              <dd>
-                <StatusBadge status={evaluation.dateStatus} />
-                <p className="mt-1 text-slate-600">
-                  {evaluation.qualification.recordDate.reason}
-                </p>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="mb-1 font-semibold">
-                出場人数制限
-              </dt>
-              <dd>
-                <StatusBadge status={evaluation.entryLimitStatus} />
-              </dd>
-            </div>
-
-            <div className="border-t border-slate-300 pt-3">
-              <dt className="mb-1 font-semibold">
-                総合判定
-              </dt>
-              <dd>
-                <StatusBadge status={evaluation.overallStatus} />
-              </dd>
-            </div>
-
-            <div>
-              <dt className="font-semibold">
-                提出可否
-              </dt>
-              <dd className="mt-1">
-                {evaluation.canSubmit
-                  ? "提出可能"
-                  : "提出不可"}
-              </dd>
-            </div>
-          </dl>
+      <div className="grid gap-5 md:grid-cols-3">
+        <div>
+          <h4 className="mb-2 text-sm font-semibold">
+            参加標準記録
+          </h4>
+          <StatusBadge status={evaluation.standardStatus} />
+          <p className="mt-2 text-sm text-slate-600">
+            {evaluation.qualification.standard.reason}
+          </p>
         </div>
-      )}
+
+        <div>
+          <h4 className="mb-2 text-sm font-semibold">
+            記録有効期間
+          </h4>
+          <StatusBadge status={evaluation.dateStatus} />
+          <p className="mt-2 text-sm text-slate-600">
+            {evaluation.qualification.recordDate.reason}
+          </p>
+        </div>
+
+        <div>
+          <h4 className="mb-2 text-sm font-semibold">
+            出場人数制限
+          </h4>
+          <StatusBadge status={evaluation.entryLimitStatus} />
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-8 border-t border-slate-200 pt-4">
+        <div>
+          <p className="mb-2 text-sm font-semibold">総合判定</p>
+          <StatusBadge status={evaluation.overallStatus} />
+        </div>
+
+        <div>
+          <p className="mb-2 text-sm font-semibold">提出可否</p>
+          <p className="text-sm">
+            {evaluation.canSubmit ? "提出可能" : "提出不可"}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

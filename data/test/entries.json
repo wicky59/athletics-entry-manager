@@ -9,12 +9,12 @@
     "exceptionDecision": null
   },
   {
-    "id": "8e68c28a-9566-4ec7-a1fd-87fe962d5c4e",
+    "id": "37ae0a7b-aedd-4a77-a51b-da8b8c313319",
     "athleteId": "A102",
     "competitionId": "C101",
     "event": "100m",
     "qualificationRecordId": "R003",
     "reviewStatus": "checked",
-    "exceptionDecision": null
+    "exceptionDecision": "rejected"
   }
 ]

@@ -3,7 +3,7 @@ import {
     timeToCentiseconds,
     centisecondsToTime,
     metersToCentimeters
-} from "./records";
+} from "../records";
 
 type TestCase = {
     name: string;

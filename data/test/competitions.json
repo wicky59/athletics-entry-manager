@@ -21,7 +21,7 @@
         "event": "100m",
         "gender": "Woman",
         "entryLimit": 3,
-        "standard": 130,
+        "standard": 1200,
         "validFrom": "2026-04-01",
         "validTo": "2027-05-20"
       },
